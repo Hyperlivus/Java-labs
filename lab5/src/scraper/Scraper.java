@@ -37,7 +37,6 @@ public class Scraper {
                         tag.append((char) chr);
                         continue;
                     }
-                    // an opening tag is "<" immediately followed by a letter; skip "</", "<!", "<?"
                     if (!tag.isEmpty() && Character.isLetter(tag.charAt(0))) {
                         counts.merge(tag.toString().toLowerCase(), 1, Integer::sum);
                     }

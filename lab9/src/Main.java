@@ -8,7 +8,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Main {
-
     public static void main(String[] args) throws InterruptedException {
         System.out.println("===== Task 1: Bank transfers =====");
         bankTest();
@@ -16,8 +15,6 @@ public class Main {
         System.out.println("===== Task 2: Producer-consumer =====");
         producerConsumer();
     }
-
-    // ------------------------------------------------------------ task 1
 
     private static void bankTest() throws InterruptedException {
         final int accountsCount = 100;
@@ -63,8 +60,6 @@ public class Main {
     private static long total(List<Account> accounts) {
         return accounts.stream().mapToLong(Account::getBalance).sum();
     }
-
-    // ------------------------------------------------------------ task 2
 
     private static void producerConsumer() throws InterruptedException {
         RingBuffer<String> first = new RingBuffer<>(10);

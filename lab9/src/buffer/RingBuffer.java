@@ -1,17 +1,13 @@
 package buffer;
 
-/**
- * Thread-safe ring buffer built on a linked list closed into a ring.
- * head == tail means the buffer is empty, so a ring of (capacity + 1) nodes is used.
- */
 public class RingBuffer<T> {
     private static class Node<T> {
         T value;
         Node<T> next;
     }
 
-    private Node<T> head; // next element to take
-    private Node<T> tail; // next free place to put
+    private Node<T> head;
+    private Node<T> tail;
 
     public RingBuffer(int capacity) {
         if (capacity < 1) {
@@ -23,13 +19,13 @@ public class RingBuffer<T> {
             last.next = new Node<>();
             last = last.next;
         }
-        last.next = first; // close the ring
+        last.next = first;
         head = first;
         tail = first;
     }
 
     public synchronized void put(T value) throws InterruptedException {
-        while (tail.next == head) { // full
+        while (tail.next == head) {
             wait();
         }
         tail.value = value;
@@ -38,7 +34,7 @@ public class RingBuffer<T> {
     }
 
     public synchronized T take() throws InterruptedException {
-        while (head == tail) { // empty
+        while (head == tail) {
             wait();
         }
         T value = head.value;

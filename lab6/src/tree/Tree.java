@@ -4,9 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Red-black tree. {@code null} children are treated as black leaves (NIL).
- */
 public class Tree<T extends Comparable<T>> {
     private Node<T> root;
     private int size;
@@ -23,11 +20,6 @@ public class Tree<T extends Comparable<T>> {
         return find(value) != null;
     }
 
-    // ---------------------------------------------------------------- insert
-
-    /**
-     * @return false if the value is already in the tree
-     */
     public boolean add(T value) {
         Node<T> parent = null;
         Node<T> current = root;
@@ -62,19 +54,16 @@ public class Tree<T extends Comparable<T>> {
             if (parent == grandparent.left) {
                 Node<T> uncle = grandparent.right;
                 if (isRed(uncle)) {
-                    // case 1: red uncle -> recolor and move up
                     parent.color = Node.Color.Black;
                     uncle.color = Node.Color.Black;
                     grandparent.color = Node.Color.Red;
                     node = grandparent;
                 } else {
                     if (node == parent.right) {
-                        // case 2: "triangle" -> turn into "line"
                         node = parent;
                         rotateLeft(node);
                         parent = node.parent;
                     }
-                    // case 3: "line" -> rotate grandparent
                     parent.color = Node.Color.Black;
                     grandparent.color = Node.Color.Red;
                     rotateRight(grandparent);
@@ -101,11 +90,6 @@ public class Tree<T extends Comparable<T>> {
         root.color = Node.Color.Black;
     }
 
-    // ---------------------------------------------------------------- delete
-
-    /**
-     * @return false if the value was not found
-     */
     public boolean remove(T value) {
         Node<T> node = find(value);
         if (node == null) {
@@ -113,14 +97,12 @@ public class Tree<T extends Comparable<T>> {
         }
         size--;
 
-        // a node with two children: copy the successor's value and delete the successor instead
         if (node.left != null && node.right != null) {
             Node<T> successor = minimum(node.right);
             node.value = successor.value;
             node = successor;
         }
 
-        // now node has at most one child
         Node<T> child = node.left != null ? node.left : node.right;
 
         if (child != null) {
@@ -131,7 +113,6 @@ public class Tree<T extends Comparable<T>> {
         } else if (node.parent == null) {
             root = null;
         } else {
-            // leaf: use it as a phantom NIL during the fix-up, then detach it
             if (!node.isRed()) {
                 fixAfterDelete(node);
             }
@@ -147,25 +128,21 @@ public class Tree<T extends Comparable<T>> {
             if (node == parent.left) {
                 Node<T> sibling = parent.right;
                 if (isRed(sibling)) {
-                    // case 1: red sibling -> make it black
                     sibling.color = Node.Color.Black;
                     parent.color = Node.Color.Red;
                     rotateLeft(parent);
                     sibling = parent.right;
                 }
                 if (!isRed(sibling.left) && !isRed(sibling.right)) {
-                    // case 2: both nephews black -> push the problem up
                     sibling.color = Node.Color.Red;
                     node = parent;
                 } else {
                     if (!isRed(sibling.right)) {
-                        // case 3: far nephew black -> rotate sibling
                         sibling.left.color = Node.Color.Black;
                         sibling.color = Node.Color.Red;
                         rotateRight(sibling);
                         sibling = parent.right;
                     }
-                    // case 4: far nephew red -> rotate parent, done
                     sibling.color = parent.color;
                     parent.color = Node.Color.Black;
                     sibling.right.color = Node.Color.Black;
@@ -200,8 +177,6 @@ public class Tree<T extends Comparable<T>> {
         }
         node.color = Node.Color.Black;
     }
-
-    // ---------------------------------------------------------------- traversal
 
     public void inOrder(Consumer<T> action) {
         inOrder(root, action);
@@ -242,12 +217,6 @@ public class Tree<T extends Comparable<T>> {
         return result;
     }
 
-    // ---------------------------------------------------------------- display
-
-    /**
-     * Draws the tree top-down: root first, then children with branches (right child above left).
-     * Red nodes are marked with (R), black with (B).
-     */
     public String draw() {
         if (root == null) {
             return "(empty)";
@@ -280,13 +249,6 @@ public class Tree<T extends Comparable<T>> {
         return node.value + (node.isRed() ? "(R)" : "(B)");
     }
 
-    // ---------------------------------------------------------------- validation
-
-    /**
-     * Checks all red-black properties; returns the black height.
-     *
-     * @throws IllegalStateException if the tree is broken
-     */
     public int validate() {
         if (isRed(root)) {
             throw new IllegalStateException("root is red");
@@ -315,8 +277,6 @@ public class Tree<T extends Comparable<T>> {
         return left + (node.isRed() ? 0 : 1);
     }
 
-    // ---------------------------------------------------------------- helpers
-
     private Node<T> find(T value) {
         Node<T> current = root;
         while (current != null) {
@@ -340,7 +300,6 @@ public class Tree<T extends Comparable<T>> {
         return node != null && node.isRed();
     }
 
-    /** Puts {@code replacement} in place of {@code node} in node's parent. */
     private void replace(Node<T> node, Node<T> replacement) {
         if (node.parent == null) {
             root = replacement;

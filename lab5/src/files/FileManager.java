@@ -5,11 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * All work with the file system is concentrated here.
- */
 public class FileManager {
-
     public static List<String> readLines(String path) throws IOException {
         List<String> lines = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(openReader(path))) {

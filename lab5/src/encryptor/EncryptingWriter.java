@@ -4,9 +4,6 @@ import java.io.FilterWriter;
 import java.io.IOException;
 import java.io.Writer;
 
-/**
- * Replaces every written character with the one whose code is bigger by the code of the key character.
- */
 public class EncryptingWriter extends FilterWriter {
     private final char key;
 

@@ -4,12 +4,7 @@ import java.util.function.IntPredicate;
 import java.util.function.IntUnaryOperator;
 import java.util.stream.IntStream;
 
-/**
- * Variant 7: among prime numbers not exceeding n, find the one
- * whose binary form contains the maximum number of zeros.
- */
 public class Main {
-
     static final IntPredicate isPrime = n ->
             n >= 2 && IntStream.rangeClosed(2, (int) Math.sqrt(n)).noneMatch(d -> n % d == 0);
 
@@ -20,7 +15,6 @@ public class Main {
         return IntStream.rangeClosed(2, n)
                 .filter(isPrime)
                 .boxed()
-                // reduce keeps the first (smallest) prime on ties
                 .reduce((best, p) -> zeroCount.applyAsInt(p) > zeroCount.applyAsInt(best) ? p : best);
     }
 

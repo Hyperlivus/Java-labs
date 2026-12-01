@@ -6,17 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Usage: java ParallelMonteCarloPi <threads>
- *
- * Answers to the questions:
- *  - More iterations -> more accurate result: the error decreases roughly as 1/sqrt(N).
- *  - With the same number of points and the same seed, a different number of threads changes
- *    the result slightly, because every thread gets its own random sub-sequence (split from
- *    the seed), so a different set of points is generated. The accuracy stays the same.
- *  - Time decreases almost linearly while threads <= CPU cores; after that it stops improving
- *    (and may grow slightly because of the overhead of switching threads).
- */
 public class ParallelMonteCarloPi {
     static final long ITERATIONS = 1_000_000_000L;
     static final long SEED = 42;
@@ -53,7 +42,6 @@ public class ParallelMonteCarloPi {
             List<Future<Long>> results = new ArrayList<>();
 
             for (int i = 0; i < threads; i++) {
-                // distribute the remainder so that the total is exactly `iterations`
                 long count = iterations / threads + (i < iterations % threads ? 1 : 0);
                 SplittableRandom random = seedRandom.split();
                 results.add(pool.submit(() -> countInside(random, count)));

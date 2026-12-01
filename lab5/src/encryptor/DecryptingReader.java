@@ -4,9 +4,6 @@ import java.io.FilterReader;
 import java.io.IOException;
 import java.io.Reader;
 
-/**
- * Reverses {@link EncryptingWriter}: every read character is shifted back by the code of the key character.
- */
 public class DecryptingReader extends FilterReader {
     private final char key;
 
