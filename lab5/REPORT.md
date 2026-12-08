@@ -81,6 +81,40 @@ style        1               title        1
 title        1               meta         2
 ```
 
+## Скриншоти
+
+![Головний клас `Main.java`: меню та обробка помилок](../screens/lab5/main-1.png)
+
+*Рис. 1. Головний клас `Main.java`: меню та обробка помилок*
+
+![`Main.java`: шифрування, розшифрування і підрахунок тегів](../screens/lab5/main-2.png)
+
+*Рис. 2. `Main.java`: шифрування, розшифрування і підрахунок тегів*
+
+![`FileManager.java`: відкриття файлів у UTF-8 і копіювання](../screens/lab5/file-manager.png)
+
+*Рис. 3. `FileManager.java`: відкриття файлів у UTF-8 і копіювання*
+
+![`Encryptor.java`: поєднання файлових потоків із фільтрами](../screens/lab5/encryptor.png)
+
+*Рис. 4. `Encryptor.java`: поєднання файлових потоків із фільтрами*
+
+![`EncryptingWriter.java`: нащадок `FilterWriter`](../screens/lab5/encrypt-writer.png)
+
+*Рис. 5. `EncryptingWriter.java`: нащадок `FilterWriter`*
+
+![`DecryptingReader.java`: нащадок `FilterReader`](../screens/lab5/decryptor-reader.png)
+
+*Рис. 6. `DecryptingReader.java`: нащадок `FilterReader`*
+
+![`Scraper.java`: підрахунок тегів на веб-сторінці](../screens/lab5/scraper.png)
+
+*Рис. 7. `Scraper.java`: підрахунок тегів на веб-сторінці*
+
+![Результат роботи: рядок із найбільшою кількістю слів у `main.txt` (99 слів), шифрування ключем `w` у `target.txt` і розшифрування в `decrypted.txt`](../screens/lab5/result.png)
+
+*Рис. 8. Результат роботи: рядок із найбільшою кількістю слів у `main.txt` (99 слів), шифрування ключем `w` у `target.txt` і розшифрування в `decrypted.txt`*
+
 ## Висновки
 
 Фільтруючі потоки дозволяють додати шифрування до будь-якого `Reader`/`Writer`, не змінюючи код копіювання файлів: `FileManager.copy` не знає, що дані шифруються. Відкриття файлів з явним кодуванням UTF-8 гарантує, що після шифрування й розшифрування текст збігається з оригіналом. Для підрахунку тегів вистачило простого посимвольного розбору: повний HTML-парсер тут не потрібен.
